@@ -99,7 +99,7 @@ export const SERVICES: Service[] = [
     description:
       "Custom iPhone, Android and web apps and internal tools for businesses, with payments, monitoring and App Store and Google Play releases handled end to end.",
     lead:
-      "We design, build, launch and operate apps for companies: customer-facing mobile apps, web apps and the internal tools that run your operations. We do the same for our own portfolio of apps, so the release, payments and monitoring work is routine for us.",
+      "We have built more than 30 apps, and we design, build, launch and operate them for companies: customer-facing mobile apps, web apps and the internal tools that run your operations. We do the same for our own portfolio of apps, so the release, payments and monitoring work is routine for us.",
     who: [
       "Companies that need a customer-facing iPhone, Android or web app",
       "Operations teams living in spreadsheets that need a real internal tool",
