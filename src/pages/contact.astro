@@ -1,0 +1,52 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../data/site";
+const schema = [{ "@context": "https://schema.org", "@type": "ContactPage", name: "Contact MyMetrix", url: `${SITE.url}/contact/` }];
+---
+<Base
+  title="Contact Us"
+  description="Contact MyMetrix about fractional CFO or CTO services, custom app development or payments consulting. Based in Parrish, Florida, serving Tampa Bay and nationwide."
+  schema={schema}
+  crumbs={[["Contact", "/contact/"]]}
+>
+  <section class="page-hero">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Contact</span>
+        <h1>Let's talk.</h1>
+        <p class="lede">Tell us a little about your company and what you need. We read every message and reply personally, usually within one business day.</p>
+        <ul class="checks" style="margin-top:28px">
+          <li>Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li>Phone <a href={`tel:${SITE.phoneE164}`}>{SITE.phone}</a></li>
+          <li>Based in {SITE.city}, Florida · serving Tampa Bay and nationwide</li>
+        </ul>
+      </div>
+      <form class="contact card" method="POST" action={SITE.formAction}>
+        <input type="hidden" name="_redirect" value={`${SITE.url}/thanks/`} />
+        <input type="hidden" name="_email.subject" value="New message from mymetrix.co" />
+        <input class="hp" type="text" name="_honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="row">
+          <label>Name<input name="name" autocomplete="name" required /></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required /></label>
+        </div>
+        <div class="row">
+          <label>Company<input name="company" autocomplete="organization" /></label>
+          <label>Phone<input type="tel" name="phone" autocomplete="tel" /></label>
+        </div>
+        <label>What can we help with?
+          <select name="subject">
+            <option>Fractional CFO</option>
+            <option>Fractional CTO</option>
+            <option>App development</option>
+            <option>Payments & FinTech</option>
+            <option>Board or advisory role</option>
+            <option>One of our apps</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label>Message<textarea name="message" required></textarea></label>
+        <button class="btn" type="submit">Send message</button>
+      </form>
+    </div>
+  </section>
+</Base>

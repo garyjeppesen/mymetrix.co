@@ -1,0 +1,6 @@
+---
+interface Props { name: string; i: number }
+const { name, i } = Astro.props;
+const colors = ["#2b3b97", "#a91e22", "#e77024", "#279546", "#9f4e23", "#14161c"];
+---
+<div class="mark" style={`background:${colors[i % colors.length]}`} aria-hidden="true">{name.slice(0, 1)}</div>

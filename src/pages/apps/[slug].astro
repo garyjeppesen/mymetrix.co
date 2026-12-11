@@ -1,0 +1,57 @@
+---
+import Base from "../../layouts/Base.astro";
+import Cta from "../../components/Cta.astro";
+import AppMark from "../../components/AppMark.astro";
+import { SITE, APPS } from "../../data/site";
+export function getStaticPaths() {
+  return APPS.map((a, i) => ({ params: { slug: a.slug }, props: { a, i } }));
+}
+const { a, i } = Astro.props;
+const others = APPS.filter((o) => o.slug !== a.slug).slice(0, 3);
+const schema = [{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: a.name,
+  description: a.description,
+  applicationCategory: `${a.category}Application`.replace(/\s/g, ""),
+  ...(a.platforms.length ? { operatingSystem: a.platforms.join(", ") } : {}),
+  url: a.website ?? `${SITE.url}/apps/${a.slug}/`,
+  ...(a.appStore || a.googlePlay ? { downloadUrl: [a.appStore, a.googlePlay].filter(Boolean) } : {}),
+  publisher: { "@id": `${SITE.url}/#org` },
+  author: { "@id": `${SITE.url}/#org` },
+}];
+---
+<Base title={a.seoTitle} description={a.description} schema={schema} crumbs={[["Apps", "/apps/"], [a.name, `/apps/${a.slug}/`]]}>
+  <section class="page-hero">
+    <div class="wrap split">
+      <div>
+        <div class="app-card"><AppMark name={a.name} i={i} /></div>
+        <span class="eyebrow">{a.category} app{a.status === "coming-soon" && " · coming soon"}</span>
+        <h1>{a.name}</h1>
+        <p class="lede">{a.tagline}</p>
+        <div class="stores">
+          {a.appStore && <a class="btn" href={a.appStore} rel="noopener">Download on the App Store</a>}
+          {a.googlePlay && <a class="btn" href={a.googlePlay} rel="noopener">Get it on Google Play</a>}
+          {a.website && <a class="btn btn-ghost" href={a.website} rel="noopener">Visit {a.website.replace("https://", "")}</a>}
+        </div>
+      </div>
+      <div>
+        {a.about.map((p) => <p>{p}</p>)}
+        <h2 style="font-size:1.25rem;margin-top:24px">Highlights</h2>
+        <ul class="checks">{a.features.map((f) => <li>{f}</li>)}</ul>
+        {a.platforms.length > 0 && <p style="margin-top:16px;color:var(--muted)">Platforms: {a.platforms.join(" · ")}</p>}
+      </div>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="wrap">
+      <h2>More apps from MyMetrix</h2>
+      <div class="grid three">
+        {others.map((o) => (
+          <a class="card" href={`/apps/${o.slug}/`}><h3>{o.name}</h3><p>{o.tagline}</p><span class="more">About {o.name} →</span></a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Cta title="Want an app like this for your business?" text="We build and operate mobile apps, web apps and internal tools for companies." />
+</Base>

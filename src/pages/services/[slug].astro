@@ -1,0 +1,68 @@
+---
+import Base from "../../layouts/Base.astro";
+import Cta from "../../components/Cta.astro";
+import { SITE, SERVICES } from "../../data/site";
+export function getStaticPaths() {
+  return SERVICES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const others = SERVICES.filter((o) => o.slug !== s.slug);
+const schema = [{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: s.name,
+  serviceType: s.name,
+  description: s.description,
+  provider: { "@id": `${SITE.url}/#org` },
+  areaServed: SITE.areas.map((name) => ({ "@type": "City", name })),
+  url: `${SITE.url}/services/${s.slug}/`,
+}];
+---
+<Base title={s.title} description={s.description} schema={schema} crumbs={[["Services", "/services/"], [s.name, `/services/${s.slug}/`]]}>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">{s.name}</span>
+      <h1>{s.title}</h1>
+      <p class="lede">{s.lead}</p>
+      <div class="actions">
+        <a class="btn" href="/contact/">Talk to us about {s.name}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="head"><h2>What's included</h2></div>
+      <div class="grid three">
+        {s.what.map((w) => (
+          <div class="card"><h3>{w.h}</h3><p>{w.p}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2>Who it's for</h2>
+        <ul class="checks">{s.who.map((w) => <li>{w}</li>)}</ul>
+      </div>
+      <div>
+        <h2>What you get</h2>
+        <ul class="checks">{s.outcomes.map((o) => <li>{o}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <h2>Related services</h2>
+      <div class="grid three">
+        {others.map((o) => (
+          <a class="card" href={`/services/${o.slug}/`}><h3>{o.name}</h3><p>{o.short}</p><span class="more">Learn more →</span></a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Cta title={`Ready to talk about ${s.name}?`} />
+</Base>

@@ -1,0 +1,49 @@
+---
+import Base from "../../layouts/Base.astro";
+import Cta from "../../components/Cta.astro";
+import { SERVICES } from "../../data/site";
+const accents = ["var(--blue)", "var(--red)", "var(--green)", "var(--orange)"];
+---
+<Base
+  title="Fractional CFO, CTO and App Development Services"
+  description="MyMetrix services: fractional CFO, fractional CTO, custom app development and payments consulting for growing companies in Tampa Bay and nationwide."
+  crumbs={[["Services", "/services/"]]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Services</span>
+      <h1>What we do.</h1>
+      <p class="lede">Senior finance and technology leadership on a fractional basis, and the software development to put it into practice. Engagements are sized to what you need: a few days a month, a defined project, or both.</p>
+    </div>
+  </section>
+  <section class="wrap">
+    <div class="grid two">
+      {SERVICES.map((s, i) => (
+        <a class="card service-card" href={`/services/${s.slug}/`}>
+          <span class="bar-top" style={`background:${accents[i % accents.length]}`}></span>
+          <h2 style="font-size:1.5rem;margin-top:8px">{s.name}</h2>
+          <p>{s.short}</p>
+          <ul class="checks">{s.outcomes.slice(0, 3).map((o) => <li>{o}</li>)}</ul>
+          <span class="more">{s.name} services →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">How it works</span>
+        <h2>Start with a conversation, not a contract.</h2>
+      </div>
+      <div>
+        <ol class="checks" style="counter-reset:none">
+          <li><strong>A first call.</strong> Where things stand, what's not working, and what a good outcome looks like.</li>
+          <li><strong>A short assessment.</strong> We look at the numbers, systems and team, and write down what we'd do first.</li>
+          <li><strong>A plan you can see.</strong> A fractional schedule, a defined project, or both, with a clear scope and price.</li>
+          <li><strong>The work.</strong> Regular check-ins, plain-language reporting, and systems that keep working after we step back.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>

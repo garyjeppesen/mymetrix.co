@@ -1,0 +1,96 @@
+---
+import Base from "../layouts/Base.astro";
+import Cta from "../components/Cta.astro";
+import AppMark from "../components/AppMark.astro";
+import { SITE, SERVICES, APPS } from "../data/site";
+const accents = ["var(--blue)", "var(--red)", "var(--green)", "var(--orange)"];
+---
+<Base
+  title="MyMetrix | Fractional CFO & CTO and App Development in Tampa Bay"
+  description="Fractional CFO and CTO services and custom app development for growing companies in Tampa Bay, St. Petersburg and Sarasota, from a team that builds its own apps."
+>
+  <section class="hero">
+    <div class="wrap">
+      <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="eyebrow">Fractional CFO · Fractional CTO · App development</span>
+      <h1>Finance and technology leadership, <em>from someone who's run both.</em></h1>
+      <p class="lede">MyMetrix brings senior CFO and CTO experience to growing companies on a fractional basis, and builds the apps and internal tools to go with it. We serve Tampa Bay, St. Petersburg and Sarasota, and clients anywhere remotely.</p>
+      <div class="actions">
+        <a class="btn" href="/contact/">Talk to us</a>
+        <a class="btn btn-ghost" href="/services/">See our services</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Experience">
+    <div class="proof">
+      <div><strong>CFO</strong><span>of one of Florida's largest school districts</span></div>
+      <div><strong>CTO</strong><span>for platforms with millions of users</span></div>
+      <div><strong>10+ yrs</strong><span>in payments and FinTech</span></div>
+      <div><strong>{APPS.length} apps</strong><span>built and run in-house</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Services</span>
+        <h2>Senior leadership, sized to your company.</h2>
+        <p class="lede">Most growing companies need a CFO or CTO's judgment long before they can justify the salary. Fractional leadership closes that gap, and because we also build software, advice turns into working systems.</p>
+      </div>
+      <div class="grid four">
+        {SERVICES.map((s, i) => (
+          <a class="card service-card" href={`/services/${s.slug}/`}>
+            <span class="bar-top" style={`background:${accents[i % accents.length]}`}></span>
+            <h3>{s.name}</h3>
+            <p>{s.short}</p>
+            <span class="more">Learn more →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Why MyMetrix</span>
+        <h2>One person who speaks both finance and engineering.</h2>
+        <p>Finance problems are often systems problems, and technology decisions are always money decisions. Most companies hire for one and hope the other works out.</p>
+        <p>MyMetrix is led by {SITE.founder}, who has served as a CFO, a COO and a CTO, across public sector, private industry and FinTech, and who still writes software.</p>
+        <p><a href="/about/">More about our background →</a></p>
+      </div>
+      <ul class="checks">
+        <li>Budget, treasury, payroll, purchasing and audit at public-sector scale</li>
+        <li>Finance and operations through growth and turnarounds</li>
+        <li>Payments platforms used by more than 40,000 merchants</li>
+        <li>Product and engineering teams shipping mobile, web and enterprise tools</li>
+        <li>Practical use of AI in development and operations</li>
+        <li>Our own apps, built, launched and operated in-house</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Our apps</span>
+        <h2>We build and run our own apps, too.</h2>
+        <p class="lede">The same team that builds apps for clients publishes its own, from storage organizing to pet care and family coordination. It keeps our release, payments and monitoring skills sharp.</p>
+      </div>
+      <div class="grid four">
+        {APPS.slice(0, 4).map((a, i) => (
+          <a class="card app-card" href={`/apps/${a.slug}/`}>
+            <AppMark name={a.name} i={i} />
+            <span class="cat">{a.category}</span>
+            <h3>{a.name}</h3>
+            <p>{a.tagline}</p>
+          </a>
+        ))}
+      </div>
+      <div class="actions"><a class="btn btn-ghost" href="/apps/">See all {APPS.length} apps</a></div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>

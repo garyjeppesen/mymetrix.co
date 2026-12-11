@@ -1,0 +1,40 @@
+---
+import Base from "../../layouts/Base.astro";
+import Cta from "../../components/Cta.astro";
+import AppMark from "../../components/AppMark.astro";
+import { SITE, APPS } from "../../data/site";
+const schema = [{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Apps by MyMetrix",
+  itemListElement: APPS.map((a, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE.url}/apps/${a.slug}/`, name: a.name })),
+}];
+---
+<Base
+  title="Our Apps: iPhone, Android and Web Apps by MyMetrix"
+  description="Apps built and operated by MyMetrix LLC: NoRummage, PetLoo, BinderTastic, ReadySetGrad, NotaryRun, PesterPal, EmberBench and more, for iPhone, Android and the web."
+  schema={schema}
+  crumbs={[["Apps", "/apps/"]]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Our apps</span>
+      <h1>Apps we build and run.</h1>
+      <p class="lede">Alongside client work, MyMetrix designs, builds and operates its own apps. Each one is a real product with real users, payments and support, which is the experience we bring to <a href="/services/app-development/">the apps we build for companies</a>.</p>
+    </div>
+  </section>
+  <section class="wrap">
+    <div class="grid three">
+      {APPS.map((a, i) => (
+        <a class="card app-card" href={`/apps/${a.slug}/`}>
+          <AppMark name={a.name} i={i} />
+          <span class="cat">{a.category}{a.status === "coming-soon" && <span class="badge">Coming soon</span>}</span>
+          <h2 style="font-size:1.35rem;margin-top:4px">{a.name}</h2>
+          <p>{a.tagline}</p>
+          <span class="more">About {a.name} →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <Cta title="Need an app for your business?" text="We build mobile apps, web apps and internal tools for companies, and run them after launch." />
+</Base>

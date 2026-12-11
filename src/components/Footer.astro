@@ -1,0 +1,30 @@
+---
+import { SITE, SERVICES, APPS } from "../data/site";
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div class="about">
+      <img src="/images/MyMetrix1_white.svg" alt="MyMetrix" width="140" height="32" loading="lazy" />
+      <p>Fractional CFO and CTO leadership and custom app development. Based in {SITE.city}, Florida, serving Tampa Bay and clients nationwide.</p>
+      <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a><br /><a href={`tel:${SITE.phoneE164}`}>{SITE.phone}</a></p>
+    </div>
+    <nav aria-label="Services">
+      <h2>Services</h2>
+      {SERVICES.map((s) => <a href={`/services/${s.slug}/`}>{s.name}</a>)}
+    </nav>
+    <nav aria-label="Apps">
+      <h2>Our apps</h2>
+      {APPS.slice(0, 7).map((a) => <a href={`/apps/${a.slug}/`}>{a.name}</a>)}
+      <a href="/apps/">All apps</a>
+    </nav>
+    <nav aria-label="Company">
+      <h2>Company</h2>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy/">Privacy</a>
+      <a href={SITE.linkedin} rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap legal">© {year} {SITE.legalName}. All rights reserved.</div>
+</footer>
