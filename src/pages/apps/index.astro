@@ -27,7 +27,7 @@ const schema = [{
     <div class="grid three">
       {APPS.map((a, i) => (
         <a class="card app-card" href={`/apps/${a.slug}/`}>
-          <AppMark name={a.name} i={i} />
+          <AppMark slug={a.slug} name={a.name} />
           <span class="cat">{a.category}{a.status === "coming-soon" && <span class="badge">Coming soon</span>}</span>
           <h2 style="font-size:1.35rem;margin-top:4px">{a.name}</h2>
           <p>{a.tagline}</p>

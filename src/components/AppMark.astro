@@ -1,6 +1,5 @@
 ---
-interface Props { name: string; i: number }
-const { name, i } = Astro.props;
-const colors = ["#2b3b97", "#a91e22", "#e77024", "#279546", "#9f4e23", "#14161c"];
+interface Props { slug: string; name: string; size?: number }
+const { slug, name, size = 52 } = Astro.props;
 ---
-<div class="mark" style={`background:${colors[i % colors.length]}`} aria-hidden="true">{name.slice(0, 1)}</div>
+<img class="app-icon" src={`/images/apps/${slug}.png`} alt={`${name} app icon`} width={size} height={size} loading="lazy" decoding="async" style={`width:${size}px;height:${size}px;border-radius:${Math.round(size * 0.225)}px`} />

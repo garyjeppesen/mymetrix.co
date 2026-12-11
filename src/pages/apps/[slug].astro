@@ -25,7 +25,7 @@ const schema = [{
   <section class="page-hero">
     <div class="wrap split">
       <div>
-        <div class="app-card"><AppMark name={a.name} i={i} /></div>
+        <div style="margin-bottom:18px"><AppMark slug={a.slug} name={a.name} size={84} /></div>
         <span class="eyebrow">{a.category} app{a.status === "coming-soon" && " · coming soon"}</span>
         <h1>{a.name}</h1>
         <p class="lede">{a.tagline}</p>
@@ -48,7 +48,7 @@ const schema = [{
       <h2>More apps from MyMetrix</h2>
       <div class="grid three">
         {others.map((o) => (
-          <a class="card" href={`/apps/${o.slug}/`}><h3>{o.name}</h3><p>{o.tagline}</p><span class="more">About {o.name} →</span></a>
+          <a class="card app-card" href={`/apps/${o.slug}/`}><AppMark slug={o.slug} name={o.name} size={44} /><h3 style="margin-top:14px">{o.name}</h3><p>{o.tagline}</p><span class="more">About {o.name} →</span></a>
         ))}
       </div>
     </div>

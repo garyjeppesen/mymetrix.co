@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { SITE } from "../data/site";
+import ContactForm from "../components/ContactForm.astro";
 const schema = [{ "@context": "https://schema.org", "@type": "ContactPage", name: "Contact MyMetrix", url: `${SITE.url}/contact/` }];
 ---
 <Base
@@ -21,32 +22,7 @@ const schema = [{ "@context": "https://schema.org", "@type": "ContactPage", name
           <li>Based in {SITE.city}, Florida · serving Tampa Bay and nationwide</li>
         </ul>
       </div>
-      <form class="contact card" method="POST" action={SITE.formAction}>
-        <input type="hidden" name="_redirect" value={`${SITE.url}/thanks/`} />
-        <input type="hidden" name="_email.subject" value="New message from mymetrix.co" />
-        <input class="hp" type="text" name="_honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <div class="row">
-          <label>Name<input name="name" autocomplete="name" required /></label>
-          <label>Email<input type="email" name="email" autocomplete="email" required /></label>
-        </div>
-        <div class="row">
-          <label>Company<input name="company" autocomplete="organization" /></label>
-          <label>Phone<input type="tel" name="phone" autocomplete="tel" /></label>
-        </div>
-        <label>What can we help with?
-          <select name="subject">
-            <option>Fractional CFO</option>
-            <option>Fractional CTO</option>
-            <option>App development</option>
-            <option>Payments & FinTech</option>
-            <option>Board or advisory role</option>
-            <option>One of our apps</option>
-            <option>Something else</option>
-          </select>
-        </label>
-        <label>Message<textarea name="message" required></textarea></label>
-        <button class="btn" type="submit">Send message</button>
-      </form>
+      <ContactForm />
     </div>
   </section>
 </Base>

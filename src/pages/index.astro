@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import Cta from "../components/Cta.astro";
+import ContactForm from "../components/ContactForm.astro";
 import AppMark from "../components/AppMark.astro";
 import { SITE, SERVICES, APPS } from "../data/site";
 const accents = ["var(--blue)", "var(--red)", "var(--green)", "var(--orange)"];
@@ -14,7 +14,7 @@ const accents = ["var(--blue)", "var(--red)", "var(--green)", "var(--orange)"];
       <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <span class="eyebrow">Fractional CFO · Fractional CTO · App development</span>
       <h1>Finance and technology leadership, <em>from someone who's run both.</em></h1>
-      <p class="lede">MyMetrix brings senior CFO and CTO experience to growing companies on a fractional basis, and builds the apps and internal tools to go with it. We serve Tampa Bay, St. Petersburg and Sarasota, and clients anywhere remotely.</p>
+      <p class="lede">MyMetrix brings 25+ years of senior CFO and CTO experience to growing companies on a fractional basis, and builds the apps and internal tools to go with it. We serve Tampa Bay, St. Petersburg and Sarasota, and clients anywhere remotely.</p>
       <div class="actions">
         <a class="btn" href="/contact/">Talk to us</a>
         <a class="btn btn-ghost" href="/services/">See our services</a>
@@ -24,6 +24,7 @@ const accents = ["var(--blue)", "var(--red)", "var(--green)", "var(--orange)"];
 
   <section class="wrap" aria-label="Experience">
     <div class="proof">
+      <div><strong>25+ yrs</strong><span>in finance, technology and operations</span></div>
       <div><strong>CFO</strong><span>of one of Florida's largest school districts</span></div>
       <div><strong>CTO</strong><span>for platforms with millions of users</span></div>
       <div><strong>10+ yrs</strong><span>in payments and FinTech</span></div>
@@ -81,7 +82,7 @@ const accents = ["var(--blue)", "var(--red)", "var(--green)", "var(--orange)"];
       <div class="grid four">
         {APPS.slice(0, 4).map((a, i) => (
           <a class="card app-card" href={`/apps/${a.slug}/`}>
-            <AppMark name={a.name} i={i} />
+            <AppMark slug={a.slug} name={a.name} />
             <span class="cat">{a.category}</span>
             <h3>{a.name}</h3>
             <p>{a.tagline}</p>
@@ -92,5 +93,19 @@ const accents = ["var(--blue)", "var(--red)", "var(--green)", "var(--orange)"];
     </div>
   </section>
 
-  <Cta />
+  <section class="section alt" id="contact">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Contact</span>
+        <h2>Tell me what you're working on.</h2>
+        <p class="lede">Whether it's a finance question, a technology decision or an app idea, send a note. I read every message myself and reply, usually within one business day.</p>
+        <ul class="checks" style="margin-top:24px">
+          <li>Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li>Phone <a href={`tel:${SITE.phoneE164}`}>{SITE.phone}</a></li>
+          <li>{SITE.founder}, founder, MyMetrix</li>
+        </ul>
+      </div>
+      <ContactForm />
+    </div>
+  </section>
 </Base>
