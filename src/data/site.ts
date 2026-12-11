@@ -291,7 +291,8 @@ export const APPS: AppInfo[] = [
     features: ["One-tap parking pin", "Meter countdown and reminders", "Compass and walking time back to the car", "History kept on your device"],
     category: "Navigation",
     platforms: ["iOS"],
-    status: "coming-soon",
+    website: "https://pinparkspot.com",
+    status: "available",
   },
   {
     slug: "clowndays",
