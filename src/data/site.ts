@@ -12,6 +12,7 @@ export const SITE = {
   areas: ["Tampa", "St. Petersburg", "Sarasota", "Bradenton", "Lakewood Ranch", "Tampa Bay"],
   founder: "Gary Jeppesen",
   linkedin: "https://www.linkedin.com/in/garyjeppesen/",
+  personal: "https://garyjeppesen.com",
   // Formspark form for the contact page (https://submit-form.com/<id>).
   formAction: "https://submit-form.com/riIYnGnWU",
   description:

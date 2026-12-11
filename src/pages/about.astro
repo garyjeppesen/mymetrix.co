@@ -9,7 +9,7 @@ const schema = [{
   jobTitle: "Founder, MyMetrix",
   worksFor: { "@id": `${SITE.url}/#org` },
   address: { "@type": "PostalAddress", addressLocality: SITE.city, addressRegion: SITE.region },
-  sameAs: [SITE.linkedin, "https://garyjeppesen.com"],
+  sameAs: [SITE.linkedin, SITE.personal],
   knowsAbout: ["Corporate finance", "Budgeting and treasury", "Internal controls", "Payments", "FinTech", "Software architecture", "Mobile app development", "DevOps"],
 }];
 const strengths = ["Budget & treasury", "Internal controls", "Payroll & purchasing", "Payments / FinTech", "Product delivery", "Mobile & web", "AI in the workflow", "DevOps / CI/CD", "Team productivity", "CFO + CTO experience"];
@@ -27,6 +27,7 @@ const strengths = ["Budget & treasury", "Internal controls", "Payroll & purchasi
       <p class="lede">MyMetrix is a consulting and software company based in {SITE.city}, Florida. It's led by {SITE.founder}, an executive with more than 25 years of experience in finance, technology and operations who has served as CFO and as CTO, across the public sector, private industry and FinTech, and who still writes software.</p>
       <div class="actions">
         <a class="btn" href={SITE.linkedin} rel="noopener">View Gary's LinkedIn profile</a>
+        <a class="btn btn-ghost" href={SITE.personal} rel="me noopener">Visit garyjeppesen.com</a>
         <a class="btn btn-ghost" href="/contact/">Get in touch</a>
       </div>
     </div>
