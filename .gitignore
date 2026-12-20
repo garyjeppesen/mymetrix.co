@@ -3,3 +3,4 @@ dist/
 .astro/
 .DS_Store
 brand/scripts/.venv/
+__pycache__/
