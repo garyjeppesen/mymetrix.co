@@ -48,3 +48,27 @@ background navy and draws the white logo at x=80, y=70, 381 px wide. If the og l
 changes, change those numbers in the script.
 
 History: "FINANCE · TECHNOLOGY · APPS" until December 2026, then "FINANCE · TECH · PAYMENTS".
+
+## YouTube
+
+Files in `brand/youtube/`:
+
+- `mymetrix-youtube-picture.png`: channel picture (1024x1024, a copy of the app icon). YouTube crops
+  it to a circle; the mark sits well inside it.
+- `mymetrix-youtube-banner.png`: channel banner (2560x1440). The logo, services line and URL stay
+  inside YouTube's safe area, 1546x423 in the middle (x 507–2053, y 508–931), the only part shown on
+  phones. The faint squares outside it show only on TV and wide desktop screens.
+- `mymetrix-youtube-watermark.png` (150x150, transparent corners) from `watermark.svg`: the mark on
+  a rounded navy tile, so it shows on light and dark footage. Re-render it in Chrome at 150x150 with
+  `--default-background-color=00000000`.
+- `description.txt`: the channel description (YouTube limit 1,000 characters).
+- `banner.html`: the banner's source. It uses `../mymetrix-logo-white.svg`, so run
+  `update-tagline.py` first if the tagline changes. To re-render, from the repo root:
+
+```sh
+cd brand/youtube && "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless \
+  --hide-scrollbars --allow-file-access-from-files --window-size=2560,1440 \
+  --screenshot="$PWD/mymetrix-youtube-banner.png" "file://$PWD/banner.html"
+```
+
+Upload both in YouTube Studio > Customization > Profile (Banner image > Upload, Picture > Change, Video watermark > Upload).
