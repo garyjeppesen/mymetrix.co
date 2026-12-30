@@ -1,19 +1,28 @@
 ---
 import Base from "../layouts/Base.astro";
-import { SITE } from "../data/site";
+import { SITE, APPS } from "../data/site";
+const policies = APPS.filter((a) => a.privacy);
 ---
-<Base title="Privacy Policy" description="How the MyMetrix website handles the information you send us through the contact form, and how to ask us to delete it." crumbs={[["Privacy", "/privacy/"]]}>
+<Base title="Privacy Policy" description="How the MyMetrix website handles the information you send us through the contact form, how to ask us to delete it, and links to the privacy policy for each of our apps." crumbs={[["Privacy", "/privacy/"]]}>
   <section class="page-hero">
     <div class="wrap prose">
       <span class="eyebrow">Privacy</span>
       <h1>Privacy policy</h1>
-      <p>This policy covers the mymetrix.co website, run by {SITE.legalName}. Each of our apps has its own privacy policy on its website.</p>
+      <p>This policy covers the mymetrix.co website, run by {SITE.legalName}. Each of our apps has its own privacy policy, listed under <a href="#app-policies">Our apps</a> below.</p>
       <h2>What we collect</h2>
       <p>The site doesn't use advertising or tracking cookies. If you use the contact form, we receive what you type: your name, email address and message, plus your company and phone number if you give them. The form is processed by Formspark, which delivers the message to us.</p>
       <h2>How we use it</h2>
       <p>Only to reply to you and to keep a record of our conversation. We don't sell or share it with anyone else, and we don't add you to a mailing list.</p>
       <h2>Your choices</h2>
       <p>To see, correct or delete what we have from you, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+      <h2 id="app-policies">Our apps</h2>
+      <p>Our apps and their websites are covered by their own privacy policies, not this one. If you use one of our apps, its policy explains what the app collects and how to delete your data:</p>
+      <ul>
+        {policies.map((a) => (
+          <li><a href={a.privacy}>{a.name} privacy policy</a> <span style="color:var(--muted)">({new URL(a.privacy!).hostname})</span></li>
+        ))}
+      </ul>
+      <p>If you can't find the policy for something we make, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> and we'll point you to it.</p>
       <h2>Changes</h2>
       <p>If this policy changes, the updated version will be posted on this page.</p>
       <p style="color:var(--muted)">Last updated December 2026.</p>

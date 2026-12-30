@@ -159,6 +159,7 @@ export type AppInfo = {
   category: string;
   platforms: string[];
   website?: string;
+  privacy?: string;
   appStore?: string;
   googlePlay?: string;
   status: "available" | "coming-soon";
@@ -181,6 +182,7 @@ export const APPS: AppInfo[] = [
     category: "Productivity",
     platforms: ["iOS", "Android", "Web"],
     website: "https://norummage.com",
+    privacy: "https://norummage.com/privacy",
     appStore: "https://apps.apple.com/us/app/id6738139909",
     googlePlay: "https://play.google.com/store/apps/details?id=com.mymetrixllc.ustor",
     status: "available",
@@ -198,6 +200,7 @@ export const APPS: AppInfo[] = [
     category: "Lifestyle",
     platforms: ["Android", "iOS"],
     website: "https://petloo.dev",
+    privacy: "https://petloo.dev/privacy",
     googlePlay: "https://play.google.com/store/apps/details?id=com.mymetrixllc.petloo",
     status: "available",
   },
@@ -215,6 +218,7 @@ export const APPS: AppInfo[] = [
     category: "Productivity",
     platforms: ["iOS", "macOS", "Web"],
     website: "https://bindertastic.com",
+    privacy: "https://bindertastic.com/privacy",
     status: "available",
   },
   {
@@ -238,6 +242,7 @@ export const APPS: AppInfo[] = [
     category: "Education",
     platforms: ["iOS"],
     website: "https://readysetgrad.net",
+    privacy: "https://readysetgrad.net/privacy",
     status: "available",
   },
   {
@@ -253,6 +258,7 @@ export const APPS: AppInfo[] = [
     category: "Business",
     platforms: [],
     website: "https://notary-run.com",
+    privacy: "https://notary-run.com/privacy",
     status: "available",
   },
   {
@@ -269,6 +275,7 @@ export const APPS: AppInfo[] = [
     category: "Lifestyle",
     platforms: [],
     website: "https://pesterpal.com",
+    privacy: "https://pesterpal.com/privacy",
     status: "available",
   },
   {
@@ -284,6 +291,7 @@ export const APPS: AppInfo[] = [
     category: "Developer Tools",
     platforms: ["Web", "iOS", "Android"],
     website: "https://emberbench.com",
+    privacy: "https://emberbench.com/privacy",
     status: "available",
   },
   {
@@ -300,6 +308,7 @@ export const APPS: AppInfo[] = [
     category: "Navigation",
     platforms: ["iOS"],
     website: "https://pinparkspot.com",
+    privacy: "https://pinparkspot.com/privacy",
     status: "available",
   },
   {
